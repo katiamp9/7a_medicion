@@ -1,7 +1,7 @@
-#!/usr/bin/env bash
+
 set -euo pipefail
 
-TEST_NUMBER="${1:-2}"
+TEST_NUMBER="${1:-3}"
 
 echo 'The following Maven command installs your Maven-built Java application'
 echo 'into the local Maven repository.'
