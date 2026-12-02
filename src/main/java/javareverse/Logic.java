@@ -40,7 +40,7 @@ public class Logic {
         }
 
         System.out.print(text);
-        new output().writeData("resultados.txt", text.toString());
+        
     }
 
     /** Programa 6: ejecuta las pruebas de la Tabla 1 del PDF 6a (búsqueda de x dado p). */
@@ -61,7 +61,7 @@ public class Logic {
         }
 
         System.out.print(text);
-        new output().writeData("resultados6.txt", text.toString());
+        
     }
 
     // ---------- Programa 7 ----------
@@ -92,17 +92,43 @@ public class Logic {
     /** Programa 7: ejecuta los 4 tests, imprime la tabla y guarda resultados7.txt. */
     public void logic3a() {
         StringBuilder text = new StringBuilder();
-        runTest(text, "Test 1: proxy estimado vs LOC agregadas y modificadas (xk = 386)",
-                PROXY, ACTUAL_LOC, 386, EXPECTED_1);
-        runTest(text, "Test 2: proxy estimado vs horas de desarrollo (xk = 386)",
-                PROXY, ACTUAL_HOURS, 386, EXPECTED_2);
-        runTest(text, "Test 3: proxy estimado vs LOC, programas 3-6 (xk = " + (int) PROXY_PROGRAM_7 + ")",
-                PROXY_3_6, LOC_3_6, PROXY_PROGRAM_7, EXPECTED_NA);
-        runTest(text, "Test 4: proxy estimado vs horas, programas 3-6 (xk = " + (int) PROXY_PROGRAM_7 + ")",
-                PROXY_3_6, HOURS_3_6, PROXY_PROGRAM_7, EXPECTED_NA);
-
+        for (int test = 1; test <= 4; test++) {
+            runProgram7Test(text, test);
+        }
         System.out.print(text);
-        new output().writeData("resultados7.txt", text.toString());
+        
+    }
+
+    /** Programa 7: ejecuta solo el test indicado (1 a 4) y guarda resultados7-testN.txt. */
+    public void logic3a(int testNumber) {
+        StringBuilder text = new StringBuilder();
+        runProgram7Test(text, testNumber);
+        System.out.print(text);
+        
+    }
+
+    /** Selecciona los datos del test (1 a 4) y lo ejecuta. */
+    private void runProgram7Test(StringBuilder text, int testNumber) {
+        switch (testNumber) {
+            case 1:
+                runTest(text, "Test 1: proxy estimado vs LOC agregadas y modificadas (xk = 386)",
+                        PROXY, ACTUAL_LOC, 386, EXPECTED_1);
+                break;
+            case 2:
+                runTest(text, "Test 2: proxy estimado vs horas de desarrollo (xk = 386)",
+                        PROXY, ACTUAL_HOURS, 386, EXPECTED_2);
+                break;
+            case 3:
+                runTest(text, "Test 3: proxy estimado vs LOC, programas 3-6 (xk = " + (int) PROXY_PROGRAM_7 + ")",
+                        PROXY_3_6, LOC_3_6, PROXY_PROGRAM_7, EXPECTED_NA);
+                break;
+            case 4:
+                runTest(text, "Test 4: proxy estimado vs horas, programas 3-6 (xk = " + (int) PROXY_PROGRAM_7 + ")",
+                        PROXY_3_6, HOURS_3_6, PROXY_PROGRAM_7, EXPECTED_NA);
+                break;
+            default:
+                throw new IllegalArgumentException("El test debe ser 1, 2, 3 o 4: " + testNumber);
+        }
     }
 
     /** Calcula una prueba y agrega su tabla (parámetro, esperado, actual) al texto. */

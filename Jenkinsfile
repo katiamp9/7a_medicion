@@ -1,17 +1,25 @@
 pipeline {
     agent any
-    options {
-        skipStagesAfterUnstable()
+
+    parameters {
+        choice(name: 'TEST_NUMBER', choices: ['1', '2', '3', '4'],
+               description: 'Test del programa 7 que ejecuta deliver.sh')
     }
+
+    options {
+        timeout(time: 10, unit: 'MINUTES')
+    }
+
     stages {
         stage('Build') {
             steps {
                 sh 'mvn -B -DskipTests clean package'
             }
         }
+
         stage('Test') {
             steps {
-                sh 'mvn test'
+                sh 'mvn -B test'
             }
             post {
                 always {
@@ -19,10 +27,16 @@ pipeline {
                 }
             }
         }
+
         stage('Deliver') {
             steps {
-                sh 'java -cp target/classes App'
+                script {
+                    def testNumber = params.TEST_NUMBER ?: '1'
+                    sh 'chmod +x ./jenkins/scripts/deliver.sh'
+                    sh "./jenkins/scripts/deliver.sh ${testNumber}"
+                }
             }
         }
     }
+
 }
