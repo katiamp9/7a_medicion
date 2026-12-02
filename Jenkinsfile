@@ -1,7 +1,6 @@
 pipeline {
     agent any
 
-
     options {
         timeout(time: 10, unit: 'MINUTES')
     }
@@ -26,12 +25,9 @@ pipeline {
 
         stage('Deliver') {
             steps {
-                script {
-                    sh 'chmod +x ./jenkins/scripts/deliver.sh'
-                    sh "./jenkins/scripts/deliver.sh ${testNumber}"
-                }
+                sh 'chmod +x ./jenkins/scripts/deliver.sh'
+                sh './jenkins/scripts/deliver.sh'
             }
         }
     }
-
 }
